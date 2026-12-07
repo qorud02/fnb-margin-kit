@@ -1,10 +1,10 @@
 """Package synthetic inputs and generated reports from the installed release."""
 import hashlib
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"

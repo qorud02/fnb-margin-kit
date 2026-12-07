@@ -1,7 +1,8 @@
 """Validate the maintained destination and release version before publishing."""
 import os
-from pathlib import Path
 import re
+from pathlib import Path
+
 import tomllib
 
 project=tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))['project']

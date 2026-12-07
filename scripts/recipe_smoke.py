@@ -5,12 +5,12 @@ import csv
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import tomllib
+from pathlib import Path
 
+import tomllib
 
 parser = argparse.ArgumentParser()
 mode = parser.add_mutually_exclusive_group(required=True)
@@ -65,18 +65,24 @@ with tempfile.TemporaryDirectory(prefix="fnb-recipe-smoke-") as directory:
                 "--mount", f"type=bind,source={output},target=/output", "--workdir", "/work"]
         prefix = base + ["--entrypoint", "fnb-recipe", args.container]
         margin_prefix = base + [args.container]
-        fixture = lambda name: "/work/examples/recipe-costing/" + name
-        extra = lambda name: "/fixtures/" + name
-        out = lambda name: "/output/" + name
+        def fixture(name):
+            return "/work/examples/recipe-costing/" + name
+        def extra(name):
+            return "/fixtures/" + name
+        def out(name):
+            return "/output/" + name
     else:
         prefix = ([sys.executable, "-m", "fnb_margin_kit.recipe_cli"] if args.source
                   else [str(Path(args.console).absolute())])
         console_path = Path(args.console).absolute() if args.console else None
         margin_prefix = ([sys.executable, "-m", "fnb_margin_kit.cli"] if args.source else
                          [str(console_path.with_name("fnb-margin.exe" if console_path.suffix == ".exe" else "fnb-margin"))])
-        fixture = lambda name: str(example / name)
-        extra = lambda name: str(temp / name)
-        out = lambda name: str(output / name)
+        def fixture(name):
+            return str(example / name)
+        def extra(name):
+            return str(temp / name)
+        def out(name):
+            return str(output / name)
 
     def run(arguments, status, label, command=None):
         result = subprocess.run((prefix if command is None else command) + arguments,

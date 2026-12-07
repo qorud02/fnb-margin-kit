@@ -1,14 +1,15 @@
 """Exercise file-based margin reports in a non-root image or isolated wheel."""
 import argparse
-from decimal import Decimal
-from html.parser import HTMLParser
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+from decimal import Decimal
+from html.parser import HTMLParser
+from pathlib import Path
+
 import tomllib
 from markdown_it import MarkdownIt
 
@@ -128,14 +129,20 @@ with tempfile.TemporaryDirectory(prefix='fnb-package-smoke-') as directory:
               '--mount','type=bind,source='+str(output)+',target=/output',
               '--workdir','/work']
         prefix=base+[args.container]
-        fixture=lambda name:'/work/examples/'+name
-        extra=lambda name:'/fixtures/'+name
-        out=lambda name:'/output/'+name
+        def fixture(name):
+            return '/work/examples/'+name
+        def extra(name):
+            return '/fixtures/'+name
+        def out(name):
+            return '/output/'+name
     else:
         prefix=[sys.executable,'-m','fnb_margin_kit.cli'] if args.source else [str(Path(args.console).absolute())]
-        fixture=lambda name:str(root/'examples'/name)
-        extra=lambda name:str(temp/name)
-        out=lambda name:str(output/name)
+        def fixture(name):
+            return str(root/'examples'/name)
+        def extra(name):
+            return str(temp/name)
+        def out(name):
+            return str(output/name)
 
     def run(arguments,expected,label):
         result=subprocess.run(prefix+arguments,cwd=temp,env=clean_env,capture_output=True,text=True,encoding='utf-8',timeout=180)

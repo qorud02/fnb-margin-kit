@@ -12,7 +12,6 @@ import tempfile
 from fractions import Fraction
 from pathlib import Path
 
-
 parser = argparse.ArgumentParser()
 mode = parser.add_mutually_exclusive_group(required=True)
 mode.add_argument("--container")
@@ -78,15 +77,21 @@ with tempfile.TemporaryDirectory(prefix="fnb-procurement-smoke-") as directory:
                 "--mount", f"type=bind,source={temp},target=/fixtures,readonly",
                 "--mount", f"type=bind,source={output},target=/output", "--workdir", "/work"]
         prefix = base + ["--entrypoint", "fnb-procure", args.container]
-        fixture = lambda name: "/work/examples/procurement/" + name
-        extra = lambda name: "/fixtures/" + name
-        out = lambda name: "/output/" + name
+        def fixture(name):
+            return "/work/examples/procurement/" + name
+        def extra(name):
+            return "/fixtures/" + name
+        def out(name):
+            return "/output/" + name
     else:
         prefix = ([sys.executable, "-m", "fnb_margin_kit.procurement_cli"] if args.source
                   else [str(Path(args.console).absolute())])
-        fixture = lambda name: str(example / name)
-        extra = lambda name: str(temp / name)
-        out = lambda name: str(output / name)
+        def fixture(name):
+            return str(example / name)
+        def extra(name):
+            return str(temp / name)
+        def out(name):
+            return str(output / name)
 
     def run(arguments, status, label, command=None):
         result = subprocess.run((prefix if command is None else command) + arguments,

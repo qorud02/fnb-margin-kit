@@ -1,11 +1,13 @@
 """Verify src-layout code bytes, dependency-free metadata, entry point and MIT license."""
 import configparser
-from email.parser import Parser
 import hashlib
-from pathlib import Path
 import sys
-import tomllib
+from email.parser import Parser
+from pathlib import Path
 from zipfile import ZipFile
+
+import tomllib
+
 
 def check(condition,message):
     if not condition:
