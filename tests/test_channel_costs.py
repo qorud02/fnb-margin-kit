@@ -22,7 +22,6 @@ from fnb_margin_kit.analysis import (
 )
 from fnb_margin_kit.cli import main, markdown
 
-
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = "category,additional_variable_cost\n"
 

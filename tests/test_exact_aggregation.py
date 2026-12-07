@@ -1,10 +1,10 @@
 """Totals must sum computed rows without input-order-dependent cancellation."""
+import random
+import unittest
 from dataclasses import replace
 from decimal import Decimal
 from fractions import Fraction
 from itertools import permutations
-import random
-import unittest
 
 from fnb_margin_kit.analysis import ChannelCost, MenuItem, analyze
 from fnb_margin_kit.html_report import dashboard_data

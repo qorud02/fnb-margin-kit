@@ -1,21 +1,27 @@
 """Independent arithmetic, plan semantics and input-preservation regressions."""
 
 import csv
+import io
+import json
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 from decimal import Decimal, localcontext
 from fractions import Fraction
 from html.parser import HTMLParser
-import io
-import json
-import os
 from pathlib import Path
-import tempfile
-import unittest
-from contextlib import redirect_stderr, redirect_stdout
 
 from markdown_it import MarkdownIt
 
-from fnb_margin_kit.analysis import ChannelCost, FIELDS, InputError, MenuItem, analyze, read_menu
+from fnb_margin_kit.analysis import (
+    FIELDS,
+    ChannelCost,
+    InputError,
+    MenuItem,
+    analyze,
+)
 from fnb_margin_kit.cli import main, markdown
 from fnb_margin_kit.html_report import render_html
 from fnb_margin_kit.scenarios import analyze_comparison, comparison_markdown

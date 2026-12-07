@@ -18,8 +18,14 @@ from markdown_it import MarkdownIt
 from fnb_margin_kit.analysis import InputError, MenuItem, analyze, load_menu
 from fnb_margin_kit.recipe_cli import main
 from fnb_margin_kit.recipes import (
-    Ingredient, RecipeLine, cost_recipes, costed_menu_csv, export_cost,
-    read_ingredients, read_recipes, recipe_markdown,
+    Ingredient,
+    RecipeLine,
+    cost_recipes,
+    costed_menu_csv,
+    export_cost,
+    read_ingredients,
+    read_recipes,
+    recipe_markdown,
 )
 
 IHEADER = "ingredient,purchase_quantity,purchase_unit,purchase_price,yield_rate\n"

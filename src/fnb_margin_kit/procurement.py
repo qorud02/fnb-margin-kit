@@ -13,7 +13,13 @@ from typing import TextIO
 
 from .analysis import InputError, _text, number
 from .recipes import (
-    UNITS, Ingredient, RecipeLine, _positive, _rows, _unit, exact_value,
+    UNITS,
+    Ingredient,
+    RecipeLine,
+    _positive,
+    _rows,
+    _unit,
+    exact_value,
 )
 
 PLAN_FIELDS = ("menu", "category", "units")

@@ -13,11 +13,21 @@ from pathlib import Path
 
 from fnb_margin_kit.analysis import InputError
 from fnb_margin_kit.procurement import (
-    PlanItem, StockItem, plan_procurement, procurement_csv, procurement_markdown,
-    read_plan, read_stock,
+    PlanItem,
+    StockItem,
+    plan_procurement,
+    procurement_csv,
+    procurement_markdown,
+    read_plan,
+    read_stock,
 )
 from fnb_margin_kit.procurement_cli import OUTPUT_NAMES, main
-from fnb_margin_kit.recipes import Ingredient, RecipeLine, load_ingredients, load_recipes
+from fnb_margin_kit.recipes import (
+    Ingredient,
+    RecipeLine,
+    load_ingredients,
+    load_recipes,
+)
 
 IHEADER = "ingredient,purchase_quantity,purchase_unit,purchase_price,yield_rate\n"
 RHEADER = "menu,category,ingredient,quantity,unit\n"

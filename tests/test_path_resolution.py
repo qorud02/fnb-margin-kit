@@ -10,7 +10,6 @@ from unittest.mock import patch
 
 from fnb_margin_kit.cli import main
 
-
 CSV = (
     "menu,category,price_gross,vat_rate,ingredient_cost,"
     "packaging_cost,platform_fee_rate,units\n"
